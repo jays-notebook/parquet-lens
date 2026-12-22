@@ -51,7 +51,7 @@ redirects cannot bypass the transport policy or move requests outside a tunnel.
 ## 요구 사항 / 제약
 
 - **Platforms**: Windows and macOS; the release workflow builds Windows installers and a universal macOS DMG.
-- **Build tools**: Rust (2024 edition), Node.js 24.22.1 (pinned in `.node-version`), and platform tooling: Visual Studio C++ Build Tools on Windows or Xcode Command Line Tools on macOS. Use rustup 1.29.2 or later.
+- **Build tools**: Rust (2024 edition), Node.js 24.24.0 (pinned in `.node-version`), and platform tooling: Visual Studio C++ Build Tools on Windows or Xcode Command Line Tools on macOS. Use rustup 1.29.2 or later.
 - **SQL 범위**: `SELECT` 전용 (읽기 전용)
 
 ## 개발 환경 실행
