@@ -204,12 +204,12 @@ jobs:
         working-directory: ./src-tauri
         run: cargo test --locked
 
-      - name: Check Zstd advisory feature assumptions
+      - name: Check Zstd features in release builds
         shell: bash
         working-directory: ./src-tauri
         run: |
           features="$(cargo tree --locked --edges normal,build --prefix none --format '{p} features=[{f}]' --features custom-protocol)"
           if grep -E '^zstd(-safe|-sys)? .*features=\[[^]]*(experimental|seekable|legacy|zstdmt|zdict_builder)' <<< "$features"; then
-            echo 'Zstd 보안 예외 조건이 바뀌었습니다. osv-scanner.toml의 예외를 재검토하세요.'
+            echo '배포 빌드에 새 Zstd 기능이 활성화되었습니다. 사용 경로와 보안 영향을 검토하세요.'
             exit 1
           fi
